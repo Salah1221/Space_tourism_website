@@ -1,3 +1,4 @@
+import asset from "./asset";
 import PropTypes from "prop-types";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -27,7 +28,7 @@ const Technology = ({
 
   useEffect(() => {
     const img = new Image();
-    img.src = src;
+    img.src = asset(src);
     setIsLoaded(false);
     img.onload = () => {
       setIsLoaded(true);
@@ -50,7 +51,7 @@ const Technology = ({
       </motion.h1>
       {isLoaded ? (
         <motion.img
-          src={src}
+          src={asset(src)}
           alt={technology[ind].name}
           className="img"
           initial={{ opacity: 0 }}

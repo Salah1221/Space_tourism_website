@@ -6,6 +6,7 @@ import Destination from "./Destination";
 import Crew from "./Crew";
 import Technology from "./Technology";
 import data from "./data.json";
+import asset from "./asset";
 import { AnimatePresence } from "framer-motion";
 
 const App = () => {
@@ -120,14 +121,15 @@ const App = () => {
     setMousePos([e.clientX, e.clientY]);
   };
 
-  let src =
+  let src = asset(
     backgrounds[isLight ? "light" : "dark"][
       width > 57.625 * rootFont
         ? "desktop"
         : width > 37.5 * rootFont
         ? "tablet"
         : "mobile"
-    ][location.pathname === "/" ? "home" : location.pathname.substring(1)];
+    ][location.pathname === "/" ? "home" : location.pathname.substring(1)]
+  );
 
   useEffect(() => {
     setR(200);

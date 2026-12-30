@@ -1,3 +1,4 @@
+import asset from "./asset";
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -22,7 +23,7 @@ const Destination = ({ destinations, isLight, setHeight, setIsClicked }) => {
 
   useEffect(() => {
     const img = new Image();
-    img.src = src;
+    img.src = asset(src);
     setIsLoaded(false);
     img.onload = () => {
       setIsLoaded(true);
@@ -45,7 +46,7 @@ const Destination = ({ destinations, isLight, setHeight, setIsClicked }) => {
       </motion.h1>
       {isLoaded ? (
         <motion.img
-          src={src}
+          src={asset(src)}
           alt={destinations[ind].name}
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}

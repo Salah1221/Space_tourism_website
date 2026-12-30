@@ -1,3 +1,4 @@
+import asset from "./asset";
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -13,7 +14,7 @@ const Crew = ({ crew, isLight, crewPaths, setHeight, setIsClicked }) => {
 
   useEffect(() => {
     const img = new Image();
-    img.src = src;
+    img.src = asset(src);
     setIsLoaded(false);
     img.onload = () => {
       setIsLoaded(true);
@@ -84,7 +85,7 @@ const Crew = ({ crew, isLight, crewPaths, setHeight, setIsClicked }) => {
       <div className="crew-image">
         {isLoaded ? (
           <motion.img
-            src={src}
+            src={asset(src)}
             alt={crew[ind].name}
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
